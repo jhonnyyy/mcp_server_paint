@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-orchestrator"
+version = "0.1.0"
+description = "MCP orchestrator with mathematical tools and Paint automation"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.0.0",
+    "google-genai>=0.3.0",
+    "python-dotenv>=1.0.0",
+    "pillow>=10.0.0",
+    "pywinauto>=0.6.8",
+    "pywin32>=306",
+]
+
+[project.scripts]
+orchestrator = "talk2mcp:main"
+mcp-server = "example_mcp_server:main"
+
+[tool.setuptools]
+py-modules = ["talk2mcp", "example_mcp_server", "AgenticMCPUse", "mcp_client", "mcp_server"]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+]
